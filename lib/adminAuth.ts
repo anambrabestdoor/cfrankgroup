@@ -3,7 +3,11 @@ import bcrypt from "bcryptjs";
 import { db } from "./db";
 import { NextRequest } from "next/server";
 
-const JWT_SECRET_STRING = process.env.JWT_SECRET || "cfrank-group-auth-jwt-secret-key-2026";
+// Security: JWT_SECRET MUST be configured as an environment variable.
+if (!process.env.JWT_SECRET && process.env.NODE_ENV === "production") {
+  throw new Error("[SECURITY] JWT_SECRET environment variable is not set. Refusing to start.");
+}
+const JWT_SECRET_STRING = process.env.JWT_SECRET || "cfrank-local-dev-only-not-for-production";
 const SECRET_KEY = new TextEncoder().encode(JWT_SECRET_STRING);
 
 export const ADMIN_COOKIE_NAME = "cfg_admin_token";
@@ -146,3 +150,4 @@ export async function validateAdminCredentials(
     isSuperAdmin: false,
   };
 }
+

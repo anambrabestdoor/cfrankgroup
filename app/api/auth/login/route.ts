@@ -3,7 +3,21 @@ import { db } from "@/lib/db";
 import { isSupabaseConfigured, getSupabase } from "@/lib/supabase";
 import bcrypt from "bcryptjs";
 
+// In-memory rate limiting: IP -> { attempts, lockedUntil }
+const loginAttempts = new Map<string, { attempts: number; lockedUntil: number }>();
+function getClientIp(req: NextRequest): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  return fwd ? fwd.split(",")[0].trim() : "127.0.0.1";
+}
+
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const now = Date.now();
+  const record = loginAttempts.get(ip);
+  if (record && record.lockedUntil > now) {
+    const wait = Math.ceil((record.lockedUntil - now) / 60000);
+    return NextResponse.json({ error: `Too many login attempts. Try again in ${wait} minute(s).` }, { status: 429 });
+  }
   try {
     const body = await req.json().catch(() => ({}));
     const { email, password } = body;
@@ -104,5 +118,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
 
 

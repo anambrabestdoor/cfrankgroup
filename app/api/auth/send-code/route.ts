@@ -36,15 +36,9 @@ export async function POST(req: NextRequest) {
     // Dispatch verification email
     await EmailService.sendVerificationCode(email, code);
 
-    // If RESEND_API_KEY is not configured on Vercel or in local dev, provide devCode for testing access
-    const isResendConfigured = !!process.env.RESEND_API_KEY;
-
-    return NextResponse.json({
+        return NextResponse.json({
       success: true,
-      message: isResendConfigured 
-        ? "Verification code sent to your email inbox." 
-        : "Verification code generated! (Check server logs or dev code below)",
-      devCode: !isResendConfigured || process.env.NODE_ENV !== "production" ? code : undefined,
+      message: "Verification code sent to your email inbox.",
     });
   } catch (error: any) {
     console.error("Error sending verification code API:", error);
@@ -54,5 +48,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
 
 

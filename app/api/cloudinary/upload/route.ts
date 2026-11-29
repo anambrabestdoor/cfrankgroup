@@ -1,8 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { uploadImageToCloudinary, getCloudinary } from '@/lib/cloudinary';
-import { validateImageUpload, validateVideoUpload } from '@/lib/mediaLimits';
+import { NextRequest, NextResponse } from "next/server";
+import { uploadImageToCloudinary, getCloudinary } from "@/lib/cloudinary";
+import { validateImageUpload, validateVideoUpload } from "@/lib/mediaLimits";
+import { verifyAdminRequest } from "@/lib/adminAuth";
 
 export async function POST(req: NextRequest) {
+  // Security: Require valid admin session for all uploads
+  const admin = await verifyAdminRequest(req);
+  if (!admin) {
+    return NextResponse.json({ error: "Unauthorized. Admin authentication required." }, { status: 401 });
+  }
+
   try {
     const contentType = req.headers.get("content-type") || "";
 
@@ -71,7 +78,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Media file or base64 data is required." }, { status: 400 });
     }
 
-    // Upload to Cloudinary or fallback
     const uploadResult = await uploadImageToCloudinary(fileBase64, folder);
 
     return NextResponse.json({
@@ -84,18 +90,13 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error("[Cloudinary API Upload Error]:", error);
     return NextResponse.json(
-      { error: error?.message || "Failed to process image upload." },
+      { error: error?.message || "Failed to process upload." },
       { status: 500 }
     );
   }
 }
 
 export async function GET() {
-  const instance = getCloudinary();
-  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "unconfigured";
-  return NextResponse.json({
-    status: "Cloudinary API Operational",
-    cloudName,
-    hasApiKey: !!process.env.CLOUDINARY_API_SECRET,
-  });
+  // Security: Don't expose API key status publicly
+  return NextResponse.json({ status: "Cloudinary API Operational" });
 }
