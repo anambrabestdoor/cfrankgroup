@@ -1360,7 +1360,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
         </div>
 
         {/* Vertical Nav List with Collapsible Dropdowns */}
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1 text-xs">
+        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-xs">
           {/* Dashboard */}
           <button
             onClick={() => {
@@ -1368,10 +1368,10 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
               setIsEditing(false);
               setMobileSidebarOpen(false);
             }}
-            className={`w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl font-semibold transition-colors cursor-pointer ${
+            className={`w-full flex items-center space-x-2.5 px-3.5 py-2.5 font-medium transition-colors cursor-pointer ${
               activeTab === "dashboard"
-                ? "bg-[#F3661B] text-white shadow-xs"
-                : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                ? "bg-[#F3661B] text-white"
+                : "text-white/70 hover:bg-white/10 hover:text-white"
             }`}
           >
             <LayoutDashboard className="w-4 h-4" />
@@ -1382,7 +1382,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
           <div>
             <button
               onClick={() => toggleDropdown("products")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 font-bold uppercase tracking-wider text-[10px] cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2 text-white/50 hover:text-white hover:bg-white/10 font-semibold uppercase tracking-wider text-[10px] cursor-pointer transition-colors"
             >
               <div className="flex items-center space-x-2">
                 <Package className="w-3.5 h-3.5" />
@@ -1392,17 +1392,17 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
             </button>
 
             {navDropdowns.products && (
-              <div className="pl-6 space-y-1 mt-1">
+              <div className="pl-5 space-y-0.5 mt-1">
                 <button
                   onClick={() => {
                     setActiveTab("products");
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "products" && !isEditing
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   All Products ({productsList.length})
@@ -1412,14 +1412,14 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
                     handleNewProduct();
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer flex items-center justify-between ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer flex items-center justify-between ${
                     isEditing && !editingId
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <span>Add New Product</span>
-                  <Plus className="w-3 h-3 text-[#2563EB]" />
+                  <Plus className="w-3 h-3 text-[#F3661B]" />
                 </button>
                 <button
                   onClick={() => {
@@ -1427,10 +1427,10 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "inventory"
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   Stock & Availability
@@ -1443,7 +1443,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
           <div>
             <button
               onClick={() => toggleDropdown("media")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 font-bold uppercase tracking-wider text-[10px] cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2 text-white/50 hover:text-white hover:bg-white/10 font-semibold uppercase tracking-wider text-[10px] cursor-pointer transition-colors"
             >
               <div className="flex items-center space-x-2">
                 <ImageIcon className="w-3.5 h-3.5" />
@@ -1453,17 +1453,17 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
             </button>
 
             {navDropdowns.media && (
-              <div className="pl-6 space-y-1 mt-1">
+              <div className="pl-5 space-y-0.5 mt-1">
                 <button
                   onClick={() => {
                     setActiveTab("media");
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "media"
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   Media Storage
@@ -1476,7 +1476,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
           <div>
             <button
               onClick={() => toggleDropdown("delivery")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 font-bold uppercase tracking-wider text-[10px] cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2 text-white/50 hover:text-white hover:bg-white/10 font-semibold uppercase tracking-wider text-[10px] cursor-pointer transition-colors"
             >
               <div className="flex items-center space-x-2">
                 <Truck className="w-3.5 h-3.5" />
@@ -1486,17 +1486,17 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
             </button>
 
             {navDropdowns.delivery && (
-              <div className="pl-6 space-y-1 mt-1">
+              <div className="pl-5 space-y-0.5 mt-1">
                 <button
                   onClick={() => {
                     setActiveTab("delivery");
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "delivery"
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   Regional Delivery Schedules
@@ -1509,7 +1509,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
           <div>
             <button
               onClick={() => toggleDropdown("team")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 font-bold uppercase tracking-wider text-[10px] cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2 text-white/50 hover:text-white hover:bg-white/10 font-semibold uppercase tracking-wider text-[10px] cursor-pointer transition-colors"
             >
               <div className="flex items-center space-x-2">
                 <Users className="w-3.5 h-3.5" />
@@ -1519,7 +1519,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
             </button>
 
             {navDropdowns.team && (
-              <div className="pl-6 space-y-1 mt-1">
+              <div className="pl-5 space-y-0.5 mt-1">
                 <button
                   onClick={() => {
                     setActiveTab("team");
@@ -1527,10 +1527,10 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "team"
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   All Users ({teamMembers.length})
@@ -1547,10 +1547,10 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
               setIsEditing(false);
               setMobileSidebarOpen(false);
             }}
-            className={`w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl font-semibold transition-colors cursor-pointer ${
+            className={`w-full flex items-center space-x-2.5 px-3.5 py-2.5 font-medium transition-colors cursor-pointer ${
               activeTab === "orders"
-                ? "bg-[#F3661B] text-white shadow-xs"
-                : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                ? "bg-[#F3661B] text-white"
+                : "text-white/70 hover:bg-white/10 hover:text-white"
             }`}
           >
             <Truck className="w-4 h-4" />
@@ -1561,7 +1561,7 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
           <div>
             <button
               onClick={() => toggleDropdown("settings")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 font-bold uppercase tracking-wider text-[10px] cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2 text-white/50 hover:text-white hover:bg-white/10 font-semibold uppercase tracking-wider text-[10px] cursor-pointer transition-colors"
             >
               <div className="flex items-center space-x-2">
                 <Settings className="w-3.5 h-3.5" />
@@ -1571,17 +1571,17 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
             </button>
 
             {navDropdowns.settings && (
-              <div className="pl-6 space-y-1 mt-1">
+              <div className="pl-5 space-y-0.5 mt-1">
                 <button
                   onClick={() => {
                     setActiveTab("settings");
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "settings"
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   Store Info & Addresses
@@ -1592,10 +1592,10 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
                     setIsEditing(false);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2 transition-colors cursor-pointer ${
                     activeTab === "cac"
-                      ? "bg-slate-800 text-white font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-white/15 text-white font-medium"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   CAC Legal Verification
@@ -1606,29 +1606,29 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
         </nav>
 
         {/* Sidebar Footer with User Profile and Storefront Link */}
-        <div className="p-3 border-t border-slate-800 space-y-2 text-xs">
+        <div className="p-3 border-t border-white/10 space-y-2 text-xs">
           <Link
             href="/shop"
             target="_blank"
-            className="w-full py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl flex items-center justify-between transition-colors"
+            className="w-full py-2 px-3 bg-white/10 hover:bg-white/15 text-white flex items-center justify-between transition-colors"
           >
             <div className="flex items-center space-x-2">
-              <ExternalLink className="w-3.5 h-3.5 text-[#2563EB]" />
-              <span className="font-semibold">View Shop</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#F3661B]" />
+              <span className="font-medium">View Shop</span>
             </div>
-            <span className="text-[10px] bg-slate-900 px-1.5 py-0.5 rounded text-slate-400">Live</span>
+            <span className="text-[10px] bg-white/10 px-1.5 py-0.5 text-[#F3661B]">Live</span>
           </Link>
 
           <div className="px-2 py-1 flex items-center justify-between text-[11px]">
             <div className="truncate mr-2">
-              <span className="font-bold text-white block truncate">{currentUser?.email || "Admin"}</span>
-              <span className="text-slate-500 uppercase tracking-wider text-[9px] font-bold">
+              <span className="font-semibold text-white block truncate">{currentUser?.email || "Admin"}</span>
+              <span className="text-white/50 uppercase tracking-wider text-[9px] font-semibold">
                 {currentUser?.role === "admin" ? "Administrator" : "Editor"}
               </span>
             </div>
             <button
               onClick={handleLogout}
-              className="text-red-400 hover:text-red-300 p-1 cursor-pointer"
+              className="text-white/70 hover:text-white p-1 cursor-pointer transition-colors"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
