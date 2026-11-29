@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  experimental: {
+    // Set by Next.js security upgrade agent (16.4.3 → 16.4.6)
+    agentUpgrade: "security",
+  },
   reactStrictMode: true,
   images: {
     remotePatterns: [

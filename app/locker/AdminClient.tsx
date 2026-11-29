@@ -1152,210 +1152,208 @@ export default function AdminClient({ initialSession }: AdminClientProps) {
   // Login Screen
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div className="min-h-screen bg-[#121518] flex items-center justify-center px-5">
+        <div className="w-full max-w-sm space-y-8">
           <div className="text-center space-y-2">
-            <div className="relative w-14 h-14 mx-auto rounded-2xl overflow-hidden bg-white p-1.5 shadow-md border border-slate-700/60 flex items-center justify-center">
+            <div className="w-12 h-12 mx-auto bg-white p-1.5 flex items-center justify-center">
               <Image
                 src="/favicon.png"
                 alt={brand.shortName}
-                width={48}
-                height={48}
-                className="rounded-xl object-contain"
+                width={40}
+                height={40}
+                className="object-contain"
                 priority
               />
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-              {brand.name} Admin
-            </h1>
-            <p className="text-xs text-slate-400">
-              Sign in to manage products, prices, media, and regional dispatch.
-            </p>
+            <span className="block font-display text-3xl font-semibold text-white tracking-tight">
+              {brand.name}
+            </span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#F3661B]">
+              Admin Portal
+            </span>
           </div>
 
-          {loginError && (
-            <div className="p-3 bg-red-950/80 border border-red-800 rounded-xl text-red-200 text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
-              <span>{loginError}</span>
-            </div>
-          )}
+          <div className="bg-white p-8 space-y-4 shadow-2xl">
+            {loginError && (
+              <div className="p-3 bg-[#fff4f0] border border-[#f7c5b5] text-[#c0400c] text-xs flex items-center space-x-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{loginError}</span>
+              </div>
+            )}
 
-          {!showForgotPassword ? (
-            <form onSubmit={handleLogin} className="space-y-4 text-left">
-              <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
-                  Email Address
-                </label>
+            {!showForgotPassword ? (
+              <form onSubmit={handleLogin} className="space-y-4 text-left">
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#757575] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
+                    autoComplete="email"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="admin@example.com"
-                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#F3661B]"
+                    placeholder="Admin email"
+                    className="w-full pl-10 pr-4 py-3 text-sm text-[#1f1e1d] border border-[#1d1e1c14] focus:border-[#F3661B] outline-none"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
-                  Password
-                </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[#757575] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
+                    autoComplete="current-password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="Enter admin password"
-                    className="w-full pl-10 pr-10 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#F3661B]"
+                    placeholder="Password"
+                    className="w-full pl-10 pr-10 py-3 text-sm text-[#1f1e1d] border border-[#1d1e1c14] focus:border-[#F3661B] outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#757575] hover:text-[#1f1e1d] cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-              </div>
 
-              <div className="flex justify-between items-center text-xs">
-                <button
-                  type="button"
-                  onClick={() => setShowForgotPassword(true)}
-                  className="text-slate-400 hover:text-white"
-                >
-                  Forgot password?
-                </button>
-              </div>
+                <div className="flex justify-end items-center text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotPassword(true)}
+                    className="text-[#757575] hover:text-[#1f1e1d] cursor-pointer"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
 
-              <button
-                type="submit"
-                disabled={isSubmittingLogin}
-                className="w-full py-3 px-4 bg-[#F3661B] hover:bg-[#D9530F] text-white font-bold text-xs rounded-xl shadow-md transition disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
-              >
-                {isSubmittingLogin ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <span>Access Dashboard</span>
-                )}
-              </button>
-            </form>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-white">Reset Admin Password</h3>
-                <button
-                  onClick={() => setShowForgotPassword(false)}
-                  className="text-xs text-slate-400 hover:text-white"
-                >
-                  Back to login
-                </button>
-              </div>
-              <form onSubmit={handleForgotPassword} className="space-y-3">
-                <input
-                  type="email"
-                  required
-                  value={forgotEmail}
-                  onChange={(e) => setForgotEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white"
-                />
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-[#F3661B] text-white text-xs font-bold rounded-xl"
+                  disabled={isSubmittingLogin}
+                  className="w-full py-3 bg-[#121518] hover:bg-[#F3661B] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
                 >
-                  Send Reset Link
+                  {isSubmittingLogin ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Signing in...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-4 h-4" />
+                      <span>Sign In</span>
+                    </>
+                  )}
                 </button>
               </form>
-              {forgotStatus && (
-                <p className="text-xs text-emerald-400">{forgotStatus}</p>
-              )}
-            </div>
-          )}
+            ) : (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-[#1f1e1d]">Reset Admin Password</h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotPassword(false)}
+                    className="text-xs text-[#757575] hover:text-[#1f1e1d] cursor-pointer"
+                  >
+                    Back to login
+                  </button>
+                </div>
+                <form onSubmit={handleForgotPassword} className="space-y-3">
+                  <input
+                    type="email"
+                    required
+                    value={forgotEmail}
+                    onChange={(e) => setForgotEmail(e.target.value)}
+                    placeholder="Admin email"
+                    className="w-full px-3.5 py-2.5 border border-[#1d1e1c14] focus:border-[#F3661B] outline-none text-sm text-[#1f1e1d]"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full py-2.5 bg-[#121518] hover:bg-[#F3661B] text-white text-sm font-medium transition-colors cursor-pointer"
+                  >
+                    Send Reset Link
+                  </button>
+                </form>
+                {forgotStatus && (
+                  <p className="text-xs text-[#0d503f] font-medium">{forgotStatus}</p>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     );
   }
 
   // =========================================================================
-  // AUTHENTICATED WORDPRESS-STYLE VERTICAL DASHBOARD
+  // AUTHENTICATED EDITORIAL VERTICAL DASHBOARD
   // =========================================================================
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row font-sans">
+    <div className="min-h-screen bg-[#f9f9f9] flex flex-col md:flex-row font-sans text-[#1f1e1d]">
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-slate-900 text-white px-3 py-2.5 flex items-center justify-between border-b border-slate-800 sticky top-0 z-40 h-14">
+      <div className="md:hidden bg-[#121518] text-white px-4 py-2.5 flex items-center justify-between border-b border-white/10 sticky top-0 z-40 h-16">
         <div className="flex items-center space-x-2.5">
           <button
             onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-            className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
+            className="p-1.5 text-white/80 hover:text-white cursor-pointer"
             aria-label="Toggle Navigation Menu"
           >
             {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-          <div className="relative w-7 h-7 rounded-lg overflow-hidden bg-white p-0.5 shadow-xs border border-slate-700/60 flex items-center justify-center shrink-0">
+          <div className="relative w-7 h-7 bg-white p-0.5 flex items-center justify-center shrink-0">
             <Image
               src="/favicon-48x48.png"
               alt={brand.shortName}
               width={22}
               height={22}
-              className="rounded-md object-contain"
+              className="object-contain"
             />
           </div>
-          <span className="font-bold text-xs text-white">{brand.shortName}</span>
+          <span className="font-semibold text-sm text-white">{brand.shortName}</span>
         </div>
 
         <Link
           href="/shop"
           target="_blank"
-          className="text-[11px] font-semibold text-slate-300 hover:text-white flex items-center space-x-1 px-2.5 py-1 bg-slate-800 rounded-lg"
+          className="text-xs font-medium text-white/80 hover:text-white flex items-center space-x-1.5 px-3 py-1.5 bg-white/10"
         >
           <span>Shop</span>
-          <ExternalLink className="w-3 h-3 text-[#2563EB]" />
+          <ExternalLink className="w-3.5 h-3.5 text-[#F3661B]" />
         </Link>
       </div>
 
-      {/* Mobile Drawer Backdrop (Anchored below header) */}
+      {/* Mobile Drawer Backdrop */}
       {mobileSidebarOpen && (
         <div
-          className="fixed inset-x-0 top-14 bottom-0 bg-black/60 z-30 md:hidden animate-fade-in"
+          className="fixed inset-x-0 top-16 bottom-0 bg-black/40 z-30 md:hidden"
           onClick={() => setMobileSidebarOpen(false)}
         />
       )}
 
-      {/* WordPress-Style Left Vertical Sidebar (Anchored below header on mobile) */}
+      {/* Editorial Left Vertical Sidebar */}
       <aside
-        className={`fixed md:sticky top-14 md:top-0 left-0 z-40 h-[calc(100vh-3.5rem)] md:h-screen w-64 bg-slate-900 text-slate-300 flex flex-col border-r border-slate-800 transition-transform ${
+        className={`fixed md:sticky top-16 md:top-0 left-0 z-40 h-[calc(100vh-4rem)] md:h-screen w-64 bg-[#121518] text-white/75 flex flex-col border-r border-white/10 transition-transform ${
           mobileSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         }`}
       >
         {/* Brand / Logo Top Bar */}
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-          <div className="flex items-center space-x-2.5">
-            <div className="relative w-8 h-8 rounded-xl overflow-hidden bg-white p-1 shadow-xs border border-slate-700/60 flex items-center justify-center shrink-0">
+        <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="relative w-8 h-8 bg-white p-1 flex items-center justify-center shrink-0">
               <Image
                 src="/favicon-48x48.png"
                 alt={brand.shortName}
-                width={26}
-                height={26}
-                className="rounded-lg object-contain"
+                width={24}
+                height={24}
+                className="object-contain"
               />
             </div>
             <div>
-              <span className="font-bold text-xs text-white block leading-tight">{brand.shortName}</span>
-              <span className="text-[10px] text-slate-400 block">{brand.name} Admin</span>
+              <span className="font-semibold text-sm text-white block leading-tight">{brand.shortName}</span>
+              <span className="text-[10px] uppercase tracking-[0.15em] text-[#F3661B] block mt-0.5">Admin Dashboard</span>
             </div>
           </div>
           <button
             onClick={() => setMobileSidebarOpen(false)}
-            className="md:hidden text-slate-400 hover:text-white p-1"
+            className="md:hidden text-white/60 hover:text-white p-1"
           >
             <X className="w-4 h-4" />
           </button>
